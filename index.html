@@ -1051,6 +1051,15 @@ th{color:var(--mod)}
 .tm-ul ul li{font-size:16px;margin:.18em 0}
 .tm-ul ul li::marker{content:"– "}
 @media (max-width:700px){.tm-sec .tm-h{font-size:20px}.tm-ul li{font-size:16.5px}.tm-ul ul li{font-size:15.5px}}
+
+/* Zadania: standardowa, mniejsza czcionka pytań */
+.qcard .qq,.qcard .qq{font:600 18px/1.45 var(--f-body)!important;margin:6px 0 14px}
+.opt{font-size:16px}
+.tf .opt{font-size:17px}
+.flash .face{font:700 22px/1.3 var(--f-body)!important}
+.flash .def{font-size:16.5px}
+.case .sit{font-size:16px!important}
+@media (max-width:600px){.qcard .qq{font-size:17px!important}}
 </style>
 </head>
 <body>
@@ -2674,6 +2683,8 @@ const WOJNY_ZAG = {
   karabach: ["Spór dotyczy regionu zamieszkanego głównie przez Ormian, który w ZSRR należał do Azerbejdżańskiej SRR.", "Po wojnie z lat 1988–1994 konflikt pozostał zamrożony przez ponad 25 lat.", "W 2020 r. toczyła się wojna 44-dniowa.", "We wrześniu 2023 r. po błyskawicznej ofensywie ponad 100 tys. Ormian opuściło region."],
   gaza: ["7 października 2023 r. Hamas zaatakował i porwał ok. 250 zakładników.", "Hamas rządzi tym terytorium od 2007 r.; od tego czasu trwa jego blokada.", "Ofensywa wojskowa doprowadziła do katastrofy humanitarnej i zniszczenia większości zabudowy.", "W październiku 2025 r. zawarto rozejm połączony z wymianą zakładników na więźniów."]
 };
+const PYT_PANSTWA = {"usa": ["W którym państwie prezydenta wybiera Kolegium Elektorów?", "W którym państwie prezydent jest jednocześnie głową państwa i szefem rządu?", "W którym państwie obowiązuje najstarsza wciąż obowiązująca konstytucja pisana (1787)?", "W którym państwie parlament nazywa się Kongres i składa się z Izby Reprezentantów i Senatu?", "W którym państwie prezydenta można usunąć z urzędu tylko w procedurze impeachmentu?", "W którym państwie sędziowie Sądu Najwyższego są powoływani dożywotnio?", "W którym państwie scenę polityczną od dawna dzielą dwie partie: Demokratyczna i Republikańska?"], "uk": ["W którym państwie konstytucja nie jest spisana w jednym dokumencie?", "W którym państwie opozycja tworzy gabinet cieni?", "W którym państwie parlament składa się z Izby Gmin i Izby Lordów?", "W którym państwie monarcha „panuje, ale nie rządzi”, a premierem zostaje lider partii z większością w izbie niższej?", "W którym państwie obowiązuje zasada suwerenności parlamentu?", "W którym państwie posłów wybiera się w okręgach jednomandatowych, w których wygrywa kandydat z największą liczbą głosów (ang. first past the post)?", "W którym państwie w izbie wyższej parlamentu zasiadają m.in. biskupi Kościoła anglikańskiego?"], "fr": ["W którym państwie obecny ustrój nazywa się V Republiką?", "Z ustroju którego państwa pochodzi pojęcie kohabitacji — współrządzenia prezydenta i premiera z przeciwnych obozów?", "W którym państwie prezydent przewodniczy posiedzeniom rządu?", "W którym państwie zgodności ustaw z konstytucją pilnuje Rada Konstytucyjna?", "W którym państwie izba niższa parlamentu nazywa się Zgromadzenie Narodowe?", "Które państwo jest wzorcowym przykładem systemu półprezydenckiego?"], "de": ["W którym państwie szefem rządu jest kanclerz?", "Z którego państwa pochodzi konstruktywne wotum nieufności, przejęte później m.in. przez Polskę?", "W którym państwie konstytucja nosi nazwę Ustawy Zasadniczej?", "W którym państwie parlament tworzą Bundestag i Bundesrat?", "W którym państwie prezydenta wybiera Zgromadzenie Federalne, złożone z posłów Bundestagu i delegatów krajów związkowych?", "Które państwo jest federacją 16 krajów związkowych?", "W którym państwie Federalny Trybunał Konstytucyjny ma siedzibę w Karlsruhe?"], "it": ["W którym państwie prezydenta wybiera na 7 lat parlament z udziałem delegatów regionów?", "W którym państwie obie izby parlamentu mają równe uprawnienia, a rząd musi uzyskać zaufanie każdej z nich?", "W którym państwie byli prezydenci zostają dożywotnio senatorami?", "W którym państwie obywatele mogą w referendum uchylić obowiązującą ustawę?", "Które państwo stało się republiką po referendum, w którym obywatele odrzucili monarchię?", "W którym państwie z systemem parlamentarno-gabinetowym rządy zmieniają się wyjątkowo często?"], "ch": ["W którym państwie rząd to kolegialna Rada Federalna złożona z 7 członków?", "W którym państwie prezydent zmienia się co roku?", "W którym państwie 100 tys. obywateli może zaproponować zmianę konstytucji?", "W którym państwie ogólnokrajowe referenda odbywają się kilka razy w roku?", "Które państwo dzieli się na kantony?", "Które państwo od wieków zachowuje neutralność?", "W którym państwie działa system komitetowy (dyrektorialny)?"], "ru": ["W którym państwie izba niższa parlamentu nazywa się Duma Państwowa?", "W którym państwie prezydent może rozwiązać izbę niższą, jeśli ta trzykrotnie odrzuci jego kandydata na premiera?", "W którym państwie prezydentowi bezpośrednio podlegają resorty siłowe (obrona, sprawy wewnętrzne, służby specjalne)?", "W którym państwie izbę wyższą tworzą przedstawiciele podmiotów federacji?", "Które państwo jest przykładem systemu superprezydenckiego?", "W którym państwie prezydent jest wybierany na 6 lat i dominuje nad parlamentem, rządem i sądami?"], "cn": ["W którym państwie konstytucja zapewnia kierowniczą rolę partii komunistycznej?", "W którym państwie parlament liczy blisko 3000 deputowanych i zbiera się raz w roku?", "W którym państwie realną władzę sprawuje Biuro Polityczne partii?", "Które państwo stosuje wobec Hongkongu zasadę „jeden kraj, dwa systemy”?", "W którym państwie przewodniczący państwa jest zwykle szefem jedynej rządzącej partii?"], "pl": ["W którym państwie parlament składa się z Sejmu (460 posłów) i Senatu (100 senatorów)?", "W którym państwie weto prezydenta parlament może odrzucić większością 3/5 głosów?", "W którym państwie Trybunał Konstytucyjny liczy 15 sędziów?", "W którym państwie posłów wybiera się proporcjonalnie, a senatorów w okręgach jednomandatowych?", "W którym państwie obowiązuje konstytucja z 1997 r.?", "Które państwo dzieli się na 16 województw?"]};
+const PYT_IDEO = [["Która ideologia odwołuje się do praw naturalnych człowieka: do życia, wolności i własności?", "liberalizm", ["libertarianizm"]], ["Która ideologia głosi leseferyzm i wiarę w „niewidzialną rękę rynku”?", "liberalizm", ["libertarianizm"]], ["Która ideologia za podstawę ustroju uznaje rządy prawa, trójpodział władzy i konstytucjonalizm?", "liberalizm", ["libertarianizm"]], ["Z którą ideologią wiąże się zasada szkody J.S. Milla — wolność kończy się tam, gdzie zaczyna się krzywda innych?", "liberalizm", ["libertarianizm"]], ["Która ideologia głosi, że jednostka jest właścicielem samej siebie, a każdy przymus wobec niej wymaga silnego uzasadnienia?", "libertarianizm", ["liberalizm", "anarchizm"]], ["Która ideologia chce ograniczyć państwo do sądów, policji i obrony oraz znieść świadczenia socjalne?", "libertarianizm", ["liberalizm"]], ["Która ideologia w skrajnym wariancie, anarchokapitalizmie, chce zastąpić państwo rynkiem?", "libertarianizm", ["anarchizm", "liberalizm"]], ["Która ideologia łączy pełną wolność gospodarczą z wolnością obyczajową, np. legalizacją narkotyków?", "libertarianizm", ["liberalizm"]], ["Która ideologia uważa, że społeczeństwo rozwija się powoli, a rewolucje przynoszą więcej szkody niż pożytku?", "konserwatyzm", ["chadecja"]], ["Edmund Burke, krytyk rewolucji francuskiej, uchodzi za ojca której ideologii?", "konserwatyzm", []], ["Która ideologia stawia na tradycję, autorytety i ewolucyjne reformy zamiast rewolucji?", "konserwatyzm", ["chadecja"]], ["Która ideologia opiera się na katolickiej nauce społecznej oraz zasadach solidarności i pomocniczości?", "chadecja", ["konserwatyzm"]], ["Encyklika Rerum novarum (1891) jest jednym ze źródeł której ideologii?", "chadecja", []], ["Która ideologia proponuje społeczną gospodarkę rynkową — rynek połączony z ochroną słabszych?", "chadecja", ["socjaldemokracja"]], ["Która ideologia zamiast walki klas głosi solidaryzm społeczny i personalizm?", "chadecja", []], ["Która ideologia głosi, że kapitalizm rodzi wyzysk, i chce uspołecznić lub poddać kontroli kluczowe gałęzie gospodarki?", "socjalizm", ["komunizm", "socjaldemokracja"]], ["Robert Owen i Henri de Saint-Simon to przedstawiciele której ideologii w jej utopijnej odmianie?", "socjalizm", ["komunizm"]], ["Która ideologia akceptuje demokrację parlamentarną i rynek, ale chce łagodzić ich skutki przez państwo dobrobytu?", "socjaldemokracja", ["socjalizm", "chadecja"]], ["Która ideologia opowiada się za państwem opiekuńczym (ang. welfare state) i progresywnymi podatkami?", "socjaldemokracja", ["socjalizm"]], ["Z którą ideologią wiąże się „trzecia droga” Anthony’ego Giddensa?", "socjaldemokracja", []], ["Która ideologia głosi, że dzieje są historią walki klas, a rewolucja proletariacka zlikwiduje własność prywatną?", "komunizm", ["socjalizm"]], ["Która ideologia przewiduje dyktaturę proletariatu, po której państwo ma docelowo obumrzeć?", "komunizm", []], ["Która ideologia dąży do społeczeństwa bezklasowego z gospodarką centralnie planowaną?", "komunizm", ["socjalizm"]], ["Która ideologia uważa państwo i każdą przymusową władzę za źródło zła?", "anarchizm", ["libertarianizm"]], ["Hasło „własność to kradzież” (Proudhon) wiąże się z którą ideologią?", "anarchizm", ["komunizm", "socjalizm"]], ["Która ideologia chce zastąpić państwo federacją dobrowolnych wspólnot opartych na pomocy wzajemnej?", "anarchizm", []], ["Która ideologia uznaje naród za najwyższą wartość, a interes narodowy stawia ponad interesem jednostki?", "nacjonalizm", ["faszyzm", "nazizm"]], ["Roman Dmowski i koncepcja egoizmu narodowego to polski przykład której ideologii?", "nacjonalizm", []], ["Która ideologia odwołuje się do „ducha narodu” (Herder) i broni tożsamości narodowej?", "nacjonalizm", []], ["Która ideologia totalitarna powstała we Włoszech po I wojnie światowej?", "faszyzm", []], ["Która ideologia wprowadziła korporacjonizm — pracodawców i pracowników zorganizowanych w korporacje pod kontrolą państwa?", "faszyzm", []], ["Kult wodza (duce) i nawiązania do wielkości dawnego Rzymu to cechy której ideologii?", "faszyzm", []], ["Która ideologia opiera się na przekonaniu o wyższości „rasy aryjskiej”?", "nazizm", []], ["Teoria „przestrzeni życiowej” (Lebensraum), uzasadniająca podbój Europy Wschodniej, należy do której ideologii?", "nazizm", []], ["Która ideologia, oparta na rasizmie i antysemityzmie, doprowadziła do Holokaustu?", "nazizm", []], ["Zasada wodzostwa (führer) i rządy NSDAP to cechy której ideologii?", "nazizm", []], ["Która ideologia uważa człowieka za część natury, a nie jej pana, i stawia ochronę klimatu na pierwszym miejscu?", "ekologizm", []], ["Która ideologia postuluje zrównoważony rozwój, a w wersji radykalnej postwzrost?", "ekologizm", []], ["Sprawiedliwość międzypokoleniowa i prawa zwierząt to hasła której ideologii?", "ekologizm", []], ["Która ideologia walczy o równouprawnienie kobiet i mężczyzn i z dyskryminacją ze względu na płeć?", "feminizm", []], ["Parytety na listach wyborczych i równa płaca za równą pracę to postulaty której ideologii?", "feminizm", []], ["„Druga płeć” Simone de Beauvoir to klasyczna książka której ideologii?", "feminizm", []], ["Która ideologia przeciwstawia „uczciwy lud” „skorumpowanym elitom”?", "populizm", []], ["Którą ideologię uważa się raczej za styl uprawiania polityki niż pełną doktrynę?", "populizm", []], ["Która ideologia stawia wolę większości ponad ograniczeniami instytucjonalnymi i nie ufa sądom, mediom i ekspertom?", "populizm", []]];
 </script>
 <script>(function(){
 "use strict";
@@ -2884,7 +2895,7 @@ const TOPIC_LINKS = {
   "polska-1989": {0:[pl_("ustroj","Przemiany ustrojowe"),pl_("rp3","III RP")],1:[pl_("gosp","Transformacja gospodarcza")],2:[swm("sep","zsrr","Rozpad ZSRR","Mapa i opis powstania nowych państw w 1991 r."),swm("sep","cs","Rozpad Czechosłowacji","Mapa i opis pokojowego podziału w 1993 r."),mp("dzis","Europa dziś")],3:[mp("nato","Rozszerzenia NATO"),og("nato","NATO")],4:[og("v4","Grupa Wyszehradzka"),og("3m","Trójmorze"),pl_("wspol","Polska współczesna")]},
 };
 const FOOT_MODES = {"ustroj-rp":["organ","liczby"],"ue":["unia","liczby"],"systemy-panstw":["panstwo"],"stosunki":["organizacja","rozpoznaj"],"polityka":["ideologia"],"narod":["mniejszosc","mniejMapa"],"prawo":["tf"],"spoleczenstwo":["tf"]};
-const MODE_DESC = {mniejMapa:"Skupisko na mapie — wskaż mniejszość.",mniejszosc:"Opis i miejsce zamieszkania — wskaż mniejszość.",quiz:"Pytania z tego działu jak na maturze.",kazusy:"Zastosuj wiedzę w praktyce.",fiszki:"Pojęcia z tego działu.",organ:"Kompetencja — wskaż organ.",liczby:"Liczby i terminy z tego działu.",unia:"Kompetencje i daty integracji.",panstwo:"Rozpoznaj państwo po cechach ustroju.",organizacja:"Wskaż organizację po fakcie.",rozpoznaj:"Państwa Europy na mapie.",ideologia:"Opis ideologii — wskaż, o którą chodzi.",mapy:"Kto należy? Mapy w pytaniach.",tf:"Szybkie twierdzenia: prawda czy fałsz."};
+const MODE_DESC = {mniejMapa:"Skupisko na mapie — wskaż mniejszość.",mniejszosc:"Opis i miejsce zamieszkania — wskaż mniejszość.",quiz:"Pytania z tego działu jak na maturze.",kazusy:"Zastosuj wiedzę w praktyce.",fiszki:"Pojęcia z tego działu.",organ:"Kompetencja — wskaż organ.",liczby:"Liczby i terminy z tego działu.",unia:"Kompetencje i daty integracji.",panstwo:"Pytania o kluczowe cechy ustrojów państw.",organizacja:"Wskaż organizację po fakcie.",rozpoznaj:"Państwa Europy na mapie.",ideologia:"Pytania o kluczowe idee ideologii.",mapy:"Rozpoznaj państwo, potem: czy należy? Tak/nie.",tf:"Szybkie twierdzenia: prawda czy fałsz."};
 const normPL = s => s.toLowerCase();
 function topicConcepts(d, t){
   const fixed=(t.pojecia||[]).map(p=>POJ.find(x=>x.t.toLowerCase()===p.t.toLowerCase())||{t:p.t,d:p.d,g:d.name});
@@ -2918,14 +2929,14 @@ const MOD_TASKS = {
   ustroj:["ustroj-rp",["quiz","organ","liczby","kazusy"]],
   panstwa:["systemy-panstw",["panstwo","quiz","liczby","kazusy"]],
   unia:["ue",["unia","quiz","rozpoznaj","mapy"]],
-  swiat:["swiat",["wojna","kto","rok","chrono"]],
-  polska:["polska",["chrono","kto","rok","fiszki"]],
+  swiat:["swiat",["wojna","kto","chrono"]],
+  polska:["polska",["chrono","kto","fiszki"]],
   ideologie:["polityka",["ideologia","quiz","fiszki"]],
   organizacje:["stosunki",["organizacja","quiz","mapy","rozpoznaj"]],
   mapy:["all",["rozpoznaj","mapy"]],
   pojecia:["all",["fiszki","dopasuj","quiz"]]
 };
-const MODE_DESC_M = {wojna:"Wskazówki o przebiegu — rozpoznaj konflikt.",kto:"Opis postaci — wskaż, o kogo chodzi.",rok:"Wydarzenie — wskaż rok.",chrono:"Ułóż wydarzenia od najwcześniejszego.",dopasuj:"Połącz pojęcia z definicjami.",rozpoznaj:"Państwa i województwa zaznaczone na mapie."};
+const MODE_DESC_M = {wojna:"Wskazówki o przebiegu — rozpoznaj konflikt.",kto:"Opis postaci — wskaż, o kogo chodzi.",chrono:"Ułóż wydarzenia od najwcześniejszego.",dopasuj:"Połącz pojęcia z definicjami.",rozpoznaj:"Państwa i województwa zaznaczone na mapie."};
 function moduleTasks(m, v){
   const t=MOD_TASKS[v]; if(!t) return;
   const w=m.querySelector(".wrap"); if(!w) return;
@@ -3657,10 +3668,10 @@ const G = {
     const core=items.filter(([c,n])=>/^(Sejm|Prezydent RP|Rada Ministrów)$/.test(n)), rest=items.filter(x=>!core.includes(x)); return shuffle([...pick(core,6),...pick(rest,4)]).map(([c,n])=>mcq(`Który organ: ${/^[A-ZĄĆĘŁŃÓŚŹŻ]{2}/.test(c)?c:c.charAt(0).toLowerCase()+c.slice(1)}?`, n, names, `To kompetencja organu: ${n}.`, "Ustrój RP"));
   },
   panstwo(dz){
-    const ids = Object.keys(PANSTWA_QUIZ);
-    const order = shuffle(ids).concat(pick(ids,1));
-    const name = id => PANSTWA.find(p=>p.id===id).n;
-    return order.slice(0,10).map(id=>{ const f=pick(PANSTWA_QUIZ[id],3); return mcq(`Które to państwo? Cechy jego ustroju:\n${f.map(x=>"• "+x).join("\n")}`, name(id), ids.filter(x=>x!==id).map(name), `To ${name(id)} — ${PANSTWA.find(p=>p.id===id).sys.toLowerCase()}.`, "Ustroje państw"); });
+    const name = id => PANSTWA.find(p=>p.id===id).n, ids=Object.keys(PYT_PANSTWA);
+    const bags=Object.fromEntries(ids.map(id=>[id,shuffle(PYT_PANSTWA[id].slice())])), out=[];
+    while(out.length<10){ for(const id of shuffle(ids.slice())){ if(out.length>=10) break; const q=bags[id].pop(); if(q) out.push(mcq(q, name(id), ids.filter(x=>x!==id).map(name), `To ${name(id)} — ${PANSTWA.find(p=>p.id===id).sys.toLowerCase()}.`, "Ustroje państw")); } }
+    return out;
   },
   mniejMapa(dz){
     const SIX=["Niemiecka","Białoruska","Litewska","Łemkowska","Kaszubi","Tatarska"];
@@ -3692,17 +3703,11 @@ const G = {
     });
   },
   ideologia(dz){
-    const FAM = { socjalizm:"lew", socjaldemokracja:"lew", komunizm:"lew", liberalizm:"lib", libertarianizm:"lib", konserwatyzm:"praw", chadecja:"praw", faszyzm:"tot", nazizm:"tot" };
-    const STEMS = ["chrześcijańsk[a-ząćęłńóśźż]* demokracj","narodow[a-ząćęłńóśźż]* socjali","socjaldemokra","socjalist","socjalizm","libertarian","liberal","konserwat","komunis","komunizm","marksi","lenini","anarchi","anarcho","anarchizm","nacjonali","faszys","faszyzm","nazis","nazizm","ekologi","feminis","feminizm","populis","populizm","chadec"];
-    const RE = new RegExp("(^|[^a-ząćęłńóśźż])(" + STEMS.join("|") + ")[a-ząćęłńóśźż-]*", "gi");
-    const mask = t => t.replace(RE, (m,p)=>p+"…");
-    const LAB = {rdzen:"Istota", panstwo:"Państwo", gosp:"Gospodarka", spol:"Społeczeństwo"};
-    return pick(IDEOLOGIE,10).map(i=>{
-      const keys=["rdzen"].concat(pick(["panstwo","gosp","spol"].filter(k=>i[k]),2));
-      const opis=keys.map(k=>`• ${LAB[k]}: ${mask(i[k])}`).join("\n");
-      const wrongs=IDEOLOGIE.filter(x=>x.id!==i.id && !(FAM[i.id] && FAM[x.id]===FAM[i.id])).map(x=>x.n);
-      return mcq(`Którą ideologię opisano?\n${opis}`, i.n, wrongs, `To ${i.n.toLowerCase()}.`, "Ideologie");
-    });
+    const nm = id => IDEOLOGIE.find(x=>x.id===id).n;
+    const seen=new Set(), out=[];
+    for(const [q,id,ex] of shuffle(PYT_IDEO.slice())){ if(out.length>=10) break; if(seen.has(id)) continue; seen.add(id);
+      out.push(mcq(q, nm(id), IDEOLOGIE.filter(x=>x.id!==id && !ex.includes(x.id)).map(x=>x.n), `To ${nm(id).toLowerCase()}.`, "Ideologie")); }
+    return out;
   },
   unia(dz){
     const names=UNIA.instytucje.map(o=>o.n);
@@ -3738,7 +3743,7 @@ const inDz = (dz,id) => dz==="all" || dz===id;
 const GROUP_DZ = { "Świat po 1945":"swiat", "Polska po 1945":"polska", "Ustrój RP":"ustroj-rp", "Systemy polityczne państw":"systemy-panstw", "Ideologie":"polityka", "Organizacje międzynarodowe":"stosunki" };
 const groupDz = g => (DZIALY.find(d=>d.name===g)||{}).id || GROUP_DZ[g];
 const pojDz = dz => POJ.filter(p=>inDz(dz, groupDz(p.g)));
-const MODE_DZ = { mniejMapa:["narod"], mniejszosc:["narod"], rozpoznaj:["ue","stosunki","ustroj-rp"], wojna:["swiat"], chrono:["swiat","polska"], kto:["swiat","polska"], rok:["swiat","polska"], organ:["ustroj-rp"], panstwo:["systemy-panstw"], ideologia:["polityka"], organizacja:["stosunki"], unia:["ue"], mapy:["ue","stosunki","ustroj-rp","narod"] };
+const MODE_DZ = { mniejMapa:["narod"], mniejszosc:["narod"], rozpoznaj:["ue","stosunki","ustroj-rp"], wojna:["swiat"], chrono:["swiat","polska"], kto:["swiat","polska"], organ:["ustroj-rp"], panstwo:["systemy-panstw"], ideologia:["polityka"], organizacja:["stosunki"], unia:["ue"], mapy:["ue","stosunki"] };
 function modeCount(id, dz){
   if(MODE_DZ[id]) return dz==="all"||MODE_DZ[id].includes(dz) ? 1 : 0;
   if(id==="quiz") return DZIALY.filter(d=>inDz(dz,d.id)).reduce((s,d)=>s+(d.quiz||[]).length,0);
@@ -3757,19 +3762,18 @@ const MODES = [
   ["dopasuj","Dopasuj pojęcia","Pięć pojęć i pięć definicji. Połącz je w pary.","match"],
   ["tf","Prawda czy fałsz","Szybkie twierdzenia o organach, państwach, organizacjach i członkostwie w UE i NATO.","mcq"],
   ["organ","Który organ?","Kompetencja z Konstytucji — wskaż organ, do którego należy.","mcq"],
-  ["panstwo","Które państwo?","Rozpoznaj państwo po cesze jego ustroju.","mcq"],
+  ["panstwo","Które państwo?","Konkretne pytania o najważniejsze cechy ustrojów państw.","mcq"],
   ["mniejszosc","Która to mniejszość?","Opis i miejsce zamieszkania — wskaż mniejszość.","mcq"],
   ["mniejMapa","Mniejszości na mapie","Zaznaczone skupisko na mapie Polski — wskaż, która to mniejszość.","mcq"],
-  ["ideologia","Która ideologia?","Opis ideologii — wskaż, o którą chodzi.","mcq"],
+  ["ideologia","Która ideologia?","Konkretne pytania o najważniejsze idee, postulaty i twórców ideologii.","mcq"],
   ["unia","Która instytucja UE?","Kompetencje instytucji, daty integracji i rodzaje aktów prawnych.","mcq"],
   ["organizacja","Która organizacja?","Fakt z historii lub działalności — wskaż organizację międzynarodową.","mcq"],
   ["rozpoznaj","Rozpoznaj na mapie","Na mapie zaznaczono państwo (Europa i Bliski Wschód) albo województwo — wskaż, które to. Najpierw wybierz, co ćwiczysz.","mcq"],
-  ["mapy","Mapy: kto należy?","Strefa euro, NATO, Schengen, UE, stolice województw i mniejszości.","mcq"],
+  ["mapy","Mapy: kto należy?","Na mapie zaznaczono państwo — najpierw wskaż, które to, potem odpowiedz, czy należy do UE, NATO, strefy Schengen albo strefy euro.","mcq"],
   ["liczby","Liczby i terminy","Ilu posłów, ile lat, jaki próg? Liczby, które trzeba znać.","mcq"],
   ["chrono","Ułóż w kolejności","Cztery wydarzenia z historii najnowszej — ułóż je od najwcześniejszego.","order"],
   ["wojna","Który to konflikt?","Przyczyny i przebieg wojny — rozpoznaj, o który konflikt chodzi.","mcq"],
   ["kto","Kto to był?","Opis postaci z historii najnowszej — wskaż, o kogo chodzi.","mcq"],
-  ["rok","W którym roku?","Wydarzenia ze świata i z Polski po 1945 r.","mcq"],
   ["kazusy","Sytuacje z życia","5 losowych sytuacji w sesji. Odpowiedz w myślach, potem porównaj z rozwiązaniem.","case"]
 ];
 const MODE_ICO = {
@@ -3860,7 +3864,7 @@ R.zadania = m => {
     runGame(box,{title:k==="woj"?"Rozpoznaj województwo":"Rozpoznaj państwo", sub:k==="woj"?"Mapa Polski":"Europa i Bliski Wschód", gen:()=>G.rozpoznaj(dz,k), type:"mcq", id:"rozpoznaj:"+k, back:()=>start("rozpoznaj")});
   }
   menu();
-  const dm=store.get("zMode",null); if(dm && modeCount(dm,dz)>0) start(dm);
+  const dm=store.get("zMode",null); if(dm && MODES.some(m=>m[0]===dm) && modeCount(dm,dz)>0) start(dm);
 };
 
 function runGame(el, cfg){
@@ -4122,20 +4126,18 @@ G.mapy = function(dz){
   const memOf = M => D.eu.filter(x=>mapStatus(M,x.n,Y).k==="mem").map(x=>x.n);
   const svgOf = (M, mem, hi) => { const b=hi?D.eu.find(x=>x.n===hi).b:null;
     return `<svg viewBox="${b?cropVB(b,GEO.W,GEO.H,560):`0 0 ${GEO.W} ${GEO.H}`}" role="img" aria-label="Mapa Europy"><rect width="${GEO.W}" height="${GEO.H}" class="sea"/>${GEO.f.map(f=>`<path d="${f.d}" class="qm-c ${f.name===hi?"qm-pick":mem.includes(f.name)?"qm-mem":""}"/>`).join("")}${b?ringFor(b).replace("qm-ring","qm-ring qm-ro"):""}</svg>`; };
-  for(let k=0;k<80 && out.length<10 && mapsOk.length;k++){
-    const M=mapsOk[Math.floor(Math.random()*mapsOk.length)], mem=memOf(M);
-    const non=D.eu.filter(x=>!mem.includes(x.n)), r=Math.random(); let q, key;
-    if(r<0.25 && MAPY.length>=4){ key="org"+M.id; q=mcq(`Członków której struktury zaznaczono na mapie (stan na ${Y} r.)?`, M.n, MAPY.filter(x=>x.id!==M.id).map(x=>x.n), `To ${M.n} — ${M.krotko||""}`.replace(/ — $/,"."), "Mapy"); q.svg=svgOf(M,mem,null); }
-    else if(r<0.62){ const c=pick(D.eu.filter(x=>mem.includes(x.n)),1)[0]; if(!c) continue; key="m"+M.id+c.n;
-      q=mcq(`Na niebiesko — państwa należące do ${gn(M)}. Które z nich zaznaczono na pomarańczowo?`, KRAJE[c.n], nearest(D.eu,c,6).map(x=>KRAJE[x.n]), `To ${KRAJE[c.n]}.${M.uwagi[c.n]?" "+M.uwagi[c.n]:""}`, "Mapy"); q.svg=svgOf(M,mem,c.n); }
-    else { const near=non.filter(x=>nearest(D.eu,x,4).filter(y=>mem.includes(y.n)).length>=2); const c=pick(near,1)[0]; if(!c) continue; key="n"+M.id+c.n;
-      q=mcq(`Na niebiesko — państwa należące do ${gn(M)}. Państwo zaznaczone na pomarańczowo do nich nie należy. Które to?`, KRAJE[c.n], nearest(D.eu,c,6).map(x=>KRAJE[x.n]), `To ${KRAJE[c.n]}.${M.uwagi[c.n]?" "+M.uwagi[c.n]:""}`, "Mapy"); q.svg=svgOf(M,mem,c.n); }
-    if(seen.has(key)) continue; seen.add(key); out.push(q);
+  for(let k=0;k<200 && out.length<10 && mapsOk.length;k++){
+    const M=mapsOk[Math.floor(Math.random()*mapsOk.length)], mem=memOf(M), tak=Math.random()<0.5;
+    const pool = tak ? D.eu.filter(x=>mem.includes(x.n)) : D.eu.filter(x=>!mem.includes(x.n) && nearest(D.eu,x,4).some(y=>mem.includes(y.n)));
+    const c=pick(pool,1)[0]; if(!c) continue; const key=M.id+c.n; if(seen.has(key)) continue; seen.add(key);
+    const st=mapStatus(M,c.n,Y), kr=KRAJE[c.n], uw=M.uwagi&&M.uwagi[c.n]?" "+M.uwagi[c.n]:"";
+    const ex = tak ? `Tak — ${kr} należy do ${gn(M)}${st.y?` od ${st.y} r.`:"."}${uw}` : `Nie — ${kr} nie należy do ${gn(M)}.${st.txt&&st.txt!=="Nie należy"?" "+st.txt+".":""}${uw}`.replace(/\.\./g,".");
+    const svg=svgOf(M,[],c.n);
+    const q1=mcq("Jakie państwo zaznaczono na mapie?", kr, nearest(D.eu,c,6).map(x=>KRAJE[x.n]), `To ${kr}.`, "Mapy · krok 1 z 2"); q1.svg=svg;
+    const q2={q:`Czy ${kr} należy do ${gn(M)}?`, options:["Tak","Nie"], correct:tak?0:1, explain:ex, tag:"Mapy · krok 2 z 2", tf:true}; q2.svg=svg;
+    out.push(q1,q2);
   }
-  const nW = dz==="all"?3:dz==="ustroj-rp"?10:0;
-  for(let k=0;k<nW;k++) out.splice(Math.floor(Math.random()*(out.length+1)),0, rzWoj());
-  if(dz==="narod") out.push(...G.mniejMapa(dz));
-  const seenQ=new Set(); return out.filter(q=>{const k=q.q+q.options[q.correct]; if(seenQ.has(k)) return false; seenQ.add(k); return true;}).slice(0,10);
+  return out;
 };
 
 
@@ -4197,10 +4199,6 @@ const histPool = (dz, src) => dz==="all" ? src.swiat.concat(src.polska) : (src[d
 G.kto = function(dz){
   const pool=histPool(dz, HIST_OS);
   return pick(pool,10).map(o=>{ const same=pool.filter(x=>x.g===o.g && x.n!==o.n).map(x=>x.n); return mcq(`Kto to był? ${o.r} (${o.l}). ${(l=>l.length>3?o.t.split(l).join("…"):o.t)(o.n.split(" ").pop())}`, o.n, same, `To ${o.n}.`, o.g); });
-};
-G.rok = function(dz){
-  const pool=histPool(dz, HIST_EV);
-  return pick(pool,10).map(e=>{ const y=+e.r; const ys=[...new Set(pool.filter(x=>x.g===e.g).map(x=>+x.r))].filter(v=>v!==y).sort((a,b)=>Math.abs(a-y)-Math.abs(b-y)); const wr=shuffle(ys.slice(0,6)).slice(0,3).map(String); return mcq(`W którym roku: ${e.n}?`, e.r, wr, e.t, e.g); });
 };
 function runOrder(zb, back, dz, dn){
   const pool=histPool(dz, HIST_EV);

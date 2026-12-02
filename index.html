@@ -3739,13 +3739,16 @@ const G = {
     return pick(st.filter(x=>inDz(dz,x.d)),10).map(x=>({q:x.s, options:["Prawda","Fałsz"], correct:x.t?0:1, explain:x.e, tag:"Prawda czy fałsz", tf:true}));
   }
 };
-const inDz = (dz,id) => dz==="all" || dz===id;
+const DZ_ALIAS = {stosunki:"swiat","polska-1989":"polska"}, DZ_FROM = {swiat:"stosunki",polska:"polska-1989"};
+const inDz = (dz,id) => dz==="all" || dz===id || DZ_ALIAS[dz]===id;
 const GROUP_DZ = { "Świat po 1945":"swiat", "Polska po 1945":"polska", "Ustrój RP":"ustroj-rp", "Systemy polityczne państw":"systemy-panstw", "Ideologie":"polityka", "Organizacje międzynarodowe":"stosunki" };
 const groupDz = g => (DZIALY.find(d=>d.name===g)||{}).id || GROUP_DZ[g];
-const pojDz = dz => POJ.filter(p=>inDz(dz, groupDz(p.g)));
+const isMod = dz => dz==="swiat" || dz==="polska";   // zadania w modułach Świat/Polska po 1945 — pełny zakres
+const POJ_4589 = new Set(["Zimna wojna","Żelazna kurtyna","Ład jałtański","Doktryna powstrzymywania","Równowaga strachu","Wojna zastępcza","Odprężenie (détente)","Doktryna Breżniewa","Demokracja ludowa","Pierestrojka i głasnost","PRL","PZPR","Stalinizm","Odwilż","Opozycja demokratyczna","Stan wojenny","Gospodarka centralnie planowana"]);
+const pojDz = dz => POJ.filter(p=>inDz(dz, groupDz(p.g)) && (isMod(dz) || !POJ_4589.has(p.t)));
 const MODE_DZ = { mniejMapa:["narod"], mniejszosc:["narod"], rozpoznaj:["ue","stosunki","ustroj-rp"], wojna:["swiat"], chrono:["swiat","polska"], kto:["swiat","polska"], organ:["ustroj-rp"], panstwo:["systemy-panstw"], ideologia:["polityka"], organizacja:["stosunki"], unia:["ue"], mapy:["ue","stosunki"] };
 function modeCount(id, dz){
-  if(MODE_DZ[id]) return dz==="all"||MODE_DZ[id].includes(dz) ? 1 : 0;
+  if(MODE_DZ[id]) return MODE_DZ[id].some(x=>inDz(dz,x)) ? 1 : 0;
   if(id==="quiz") return DZIALY.filter(d=>inDz(dz,d.id)).reduce((s,d)=>s+(d.quiz||[]).length,0);
   if(id==="liczby") return LICZBY_Q.filter(x=>inDz(dz,x[0])).length;
   if(id==="kazusy") return DZIALY.filter(d=>inDz(dz,d.id)).reduce((s,d)=>s+(d.cases||[]).length,0);
@@ -3771,9 +3774,9 @@ const MODES = [
   ["rozpoznaj","Rozpoznaj na mapie","Na mapie zaznaczono państwo (Europa i Bliski Wschód) albo województwo — wskaż, które to. Najpierw wybierz, co ćwiczysz.","mcq"],
   ["mapy","Mapy: kto należy?","Na mapie zaznaczono państwo — najpierw wskaż, które to, potem odpowiedz, czy należy do UE, NATO, strefy Schengen albo strefy euro.","mcq"],
   ["liczby","Liczby i terminy","Ilu posłów, ile lat, jaki próg? Liczby, które trzeba znać.","mcq"],
-  ["chrono","Ułóż w kolejności","Cztery wydarzenia z historii najnowszej — ułóż je od najwcześniejszego.","order"],
+  ["chrono","Ułóż w kolejności","Cztery wydarzenia po 1989 r. — ułóż je od najwcześniejszego.","order"],
   ["wojna","Który to konflikt?","Przyczyny i przebieg wojny — rozpoznaj, o który konflikt chodzi.","mcq"],
-  ["kto","Kto to był?","Opis postaci z historii najnowszej — wskaż, o kogo chodzi.","mcq"],
+  ["kto","Kto to był?","Postaci upadku bloku wschodniego i polityki po 1989 r. — wskaż, o kogo chodzi.","mcq"],
   ["kazusy","Sytuacje z życia","5 losowych sytuacji w sesji. Odpowiedz w myślach, potem porównaj z rozwiązaniem.","case"]
 ];
 const MODE_ICO = {
@@ -3799,6 +3802,8 @@ const MODE_ICO = {
 };
 const WOJNA_OKR=[["zimna","Zimna wojna","Konflikty z lat 1945–1991."],["po","Po zimnej wojnie","Konflikty po 1991 r."],["all","Wszystkie konflikty","Pytania z obu okresów."]];
 function startWojna(zb, dz, back){
+  if(!isMod(dz)){ zb.innerHTML=""; window.scrollTo(0,0); const box=document.createElement("div"); box.className="game"; zb.appendChild(box);
+    return runGame(box,{title:"Który to konflikt?", sub:"Konflikty po 1991 r.", gen:()=>G.wojna(dz,"po"), type:"mcq", id:"wojna:po", back}); }
   zb.innerHTML=`<div class="toolbar"><button class="btn gback">← Tryby</button></div><div class="gtop"><div><b style="font-family:var(--f-display);font-size:24px">Który to konflikt?</b><div class="count">Które konflikty chcesz ćwiczyć?</div></div></div>
     <div class="modes">${WOJNA_OKR.map(([k,t,d])=>`<button class="card mode" data-k="${k}"><h3>${t}</h3><p>${d}</p><span class="count">${(k==="all"?WOJNY:WOJNY.filter(w=>w.okres===k)).length} konfliktów</span></button>`).join("")}</div>`;
   zb.querySelector(".gback").addEventListener("click",back);
@@ -3823,10 +3828,10 @@ function modulTasks(ub, dz, dzName){
 }
 R.zadania = m => {
   m.innerHTML = `<div class="wrap"><div class="vhead"><div class="eyebrow">Moduł · Zadania</div><h1>Zadania i ćwiczenia</h1><p>Wybierz dział (albo wszystkie), a potem tryb. Każdy zestaw losuje się od nowa.</p></div>
-    <div class="toolbar"><label for="z-dz" class="muted" style="font-size:15px">Dział:</label><select id="z-dz" class="sel-dzial"><option value="all">Wszystkie działy</option>${ALL_DZ.map(d=>`<option value="${d.id}">${d.number}. ${esc(d.name)}</option>`).join("")}</select></div><div class="zb"></div></div>`;
+    <div class="toolbar"><label for="z-dz" class="muted" style="font-size:15px">Dział:</label><select id="z-dz" class="sel-dzial"><option value="all">Wszystkie działy</option>${DZIALY.map(d=>`<option value="${d.id}">${d.number}. ${esc(d.name)}</option>`).join("")}</select></div><div class="zb"></div></div>`;
   const zb=$(".zb",m), sel=$("#z-dz",m);
-  let dz=store.get("zDz", store.get("quizDz","all")); if(dz!=="all" && !ALL_DZ.some(d=>d.id===dz)) dz="all"; sel.value=dz;
-  const dzName = () => dz==="all" ? "Wszystkie działy" : (d=>`${d.number}. ${d.name}`)(ALL_DZ.find(d=>d.id===dz));
+  let dz=store.get("zDz", store.get("quizDz","all")); dz=DZ_FROM[dz]||dz; if(dz!=="all" && !DZIALY.some(d=>d.id===dz)) dz="all"; sel.value=dz;
+  const dzName = () => dz==="all" ? "Wszystkie działy" : (d=>`${d.number}. ${d.name}`)(DZIALY.find(d=>d.id===dz));
   let curMode=null, curKind=null;
   const markOpts = () => sel.querySelectorAll("option").forEach(o=>{ o.disabled = !!curMode && modeCount(curMode,o.value)===0; });
   sel.addEventListener("change",()=>{ dz=sel.value; store.set("zDz",dz); if(curMode && modeCount(curMode,dz)>0){ if(curMode==="rozpoznaj" && curKind && dz==="all") startRz(curKind); else start(curMode); } else menu(); });
@@ -4193,9 +4198,11 @@ G.rozpoznaj = function(dz, kind){
 const ALL_DZ = DZIALY.concat([{id:"swiat",number:"IX",name:"Świat po 1945"},{id:"polska",number:"X",name:"Polska po 1945"}]);
 const ORD_L = {"S.zimna": ["Wielka Trójka ustala w Jałcie podział stref wpływów w powojennej Europie", "Konferencja w Poczdamie ustala zasady okupacji Niemiec i granicę na Odrze i Nysie", "USA zrzucają bomby atomowe na Hiroszimę i Nagasaki", "Churchill w Fulton mówi o „żelaznej kurtynie” dzielącej Europę", "Ogłoszenie doktryny Trumana — pomocy USA dla państw zagrożonych komunizmem", "ZSRR blokuje Berlin Zachodni, a zachodni alianci zaopatrują go mostem powietrznym", "Podpisanie traktatu waszyngtońskiego i powstanie NATO", "Atak Korei Północnej na Koreę Południową — wybuch wojny koreańskiej", "Powstanie Układu Warszawskiego", "Wojska radzieckie tłumią powstanie na Węgrzech", "ZSRR wysyła na orbitę Sputnika — pierwszego sztucznego satelitę Ziemi", "Władze NRD budują mur berliński", "Kryzys kubański — spór USA i ZSRR o radzieckie rakiety na Kubie", "Incydent w Zatoce Tonkińskiej i bezpośrednie włączenie się USA do wojny w Wietnamie", "Wojska Układu Warszawskiego tłumią Praską Wiosnę w Czechosłowacji", "USA i ZSRR podpisują układ SALT I o ograniczeniu zbrojeń strategicznych", "Podpisanie Aktu końcowego KBWE w Helsinkach", "Wkroczenie wojsk ZSRR do Afganistanu", "Michaił Gorbaczow obejmuje władzę w ZSRR i zapowiada reformy (pierestrojkę)", "Upadek muru berlińskiego", "Zjednoczenie Niemiec — przyłączenie NRD do RFN", "Rozwiązanie ZSRR i dymisja Gorbaczowa"], "S.po": ["Koalicja pod wodzą USA wyzwala Kuwejt spod okupacji irackiej (operacja Pustynna Burza)", "Słowenia i Chorwacja ogłaszają niepodległość — początek rozpadu Jugosławii", "Ludobójstwo Tutsi w Rwandzie", "NATO bombarduje Jugosławię (Serbię) w związku z konfliktem w Kosowie", "Zamachy Al-Kaidy na World Trade Center i Pentagon", "Inwazja USA i sojuszników na Irak i obalenie Saddama Husajna", "Wojna rosyjsko-gruzińska o Osetię Południową", "Samospalenie sprzedawcy w Tunezji zapoczątkowuje Arabską Wiosnę", "Rosja anektuje Krym", "Ponad milion migrantów i uchodźców przybywa do Europy (kryzys migracyjny)", "WHO ogłasza pandemię COVID-19", "Talibowie przejmują władzę w Afganistanie po wycofaniu się wojsk USA", "Rosja rozpoczyna pełnoskalową inwazję na Ukrainę", "Atak Hamasu na Izrael i początek wojny w Strefie Gazy", "USA i Izrael przeprowadzają ataki na Iran"], "P.prl": ["PKWN ogłasza Manifest lipcowy", "Powstanie Tymczasowego Rządu Jedności Narodowej (TRJN)", "Referendum ludowe „3 razy TAK”", "Sfałszowane wybory do Sejmu Ustawodawczego", "Połączenie PPR i PPS w PZPR", "Uchwalenie Konstytucji PRL", "Aresztowanie prymasa Stefana Wyszyńskiego", "Robotniczy protest w Poznaniu (Poznański Czerwiec)", "Obchody Milenium Chrztu Polski", "Studenckie protesty w Marcu 1968 i antysemicka kampania władz", "Krwawe stłumienie protestów robotniczych na Wybrzeżu (Grudzień 1970)", "Protesty robotników w Radomiu i Ursusie i powstanie KOR", "Kardynał Karol Wojtyła wybrany na papieża (Jan Paweł II)", "Strajki sierpniowe i powstanie NSZZ „Solidarność”", "Wprowadzenie stanu wojennego", "Funkcjonariusze SB mordują ks. Jerzego Popiełuszkę", "Obrady Okrągłego Stołu"], "P.rp3": ["Sejm zmienia nazwę państwa z PRL na Rzeczpospolita Polska", "Lech Wałęsa wygrywa pierwsze powszechne wybory prezydenckie", "Pierwsze w pełni wolne wybory do Sejmu", "Uchwalenie Małej Konstytucji", "Przyjęcie obecnej Konstytucji RP w referendum", "Polska wstępuje do NATO", "Polska wstępuje do Unii Europejskiej", "Polska wchodzi do strefy Schengen", "Katastrofa samolotu prezydenckiego pod Smoleńskiem", "Polska po raz pierwszy sprawuje prezydencję w Radzie UE", "Polska przyjmuje miliony uchodźców z Ukrainy po rosyjskiej inwazji", "Polska po raz drugi sprawuje prezydencję w Radzie UE"]};
 const withO=(arr,k)=>arr.map((e,i)=>({...e,n:(ORD_L[k]||[])[i]||e.n}));
-const HIST_EV = { swiat: withO(SWIAT.zimna,"S.zimna").concat(withO(SWIAT.po,"S.po")).map(e=>({...e,g:"Świat po 1945"})), polska: withO(POLSKA.prl,"P.prl").concat(withO(POLSKA.rp3,"P.rp3")).map(e=>({...e,g:"Polska po 1945"})) };
+const HIST_EV = { swiat: withO(SWIAT.zimna,"S.zimna").concat(withO(SWIAT.po,"S.po").map(e=>({...e,p89:true}))).map(e=>({...e,g:"Świat po 1945"})), polska: withO(POLSKA.prl,"P.prl").concat(withO(POLSKA.rp3,"P.rp3").map(e=>({...e,p89:true}))).map(e=>({...e,g:"Polska po 1945"})) };
 const HIST_OS = { swiat: SWIAT.postaci.map(o=>({...o,g:"Świat po 1945"})), polska: POLSKA.postaci.map(o=>({...o,g:"Polska po 1945"})) };
-const histPool = (dz, src) => dz==="all" ? src.swiat.concat(src.polska) : (src[dz]||[]);
+const OS_PO89 = new Set(["Ronald Reagan","Michaił Gorbaczow","Jan Paweł II","Helmut Kohl","Margaret Thatcher","Nelson Mandela","Borys Jelcyn","Bill Clinton","Osama bin Laden","George W. Bush","Władimir Putin","Angela Merkel","Barack Obama","Xi Jinping","Donald Trump","Wołodymyr Zełenski","Lech Wałęsa","Tadeusz Mazowiecki","Leszek Balcerowicz","Aleksander Kwaśniewski","Lech Kaczyński","Jarosław Kaczyński","Donald Tusk"]);
+const histPool = (dz, src) => { const all = dz==="all" ? src.swiat.concat(src.polska) : (src[DZ_ALIAS[dz]||dz]||[]);
+  return isMod(dz) ? all : all.filter(x => x.p89 || OS_PO89.has(x.n)).map(x=>({...x, g:x.g.replace("po 1945","po 1989")})).filter((x,i,arr)=>arr.findIndex(y=>y.n===x.n)===i); };
 G.kto = function(dz){
   const pool=histPool(dz, HIST_OS);
   return pick(pool,10).map(o=>{ const same=pool.filter(x=>x.g===o.g && x.n!==o.n).map(x=>x.n); return mcq(`Kto to był? ${o.r} (${o.l}). ${(l=>l.length>3?o.t.split(l).join("…"):o.t)(o.n.split(" ").pop())}`, o.n, same, `To ${o.n}.`, o.g); });
@@ -4371,7 +4378,7 @@ function renderWojny(ub, list, grpDef, allLabel){
   const dw=store.get("woj",null); if(dw && list.some(x=>x.id===dw)) open(dw,true); else open(cur,false);
 }
 G.wojna = function(dz, okres){
-  const L=okres?WOJNY.filter(w=>w.okres===okres):WOJNY, names=L.map(w=>w.n);
+  if(!isMod(dz)) okres="po"; const L=okres?WOJNY.filter(w=>w.okres===okres):WOJNY, names=L.map(w=>w.n);
   return pick(L,10).map(w=>{ const clues=(typeof WOJNY_ZAG!=="undefined" && WOJNY_ZAG[w.id]) ? pick(WOJNY_ZAG[w.id],2) : pick(w.przyczyny,1).concat(pick(w.przebieg,1)).map(x=>x.replace(/\*\*/g,"")); return mcq(`Który to konflikt?\n• ${clues.join("\n• ")}`, w.n, names.filter(n=>n!==w.n), `To ${w.n.toLowerCase()} (${w.lata}).`, "Wojny i konflikty"); });
 };
 

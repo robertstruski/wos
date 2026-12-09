@@ -1161,6 +1161,8 @@ th{color:var(--mod)}
  .tm-tab td{padding:3px 0;border:0}
  .tm-tab td::before{content:attr(data-l) ": ";font-weight:700;color:var(--ink)}
 }
+.tm-share{float:right;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:600 14px/1.2 var(--f-body);color:var(--ink);cursor:pointer;margin-left:8px}
+.tm-share:hover{border-color:var(--acc)}
 </style>
 </head>
 <body>
@@ -2873,7 +2875,9 @@ function decorNav(){
   $("#brand").innerHTML = `<span class="bl">Wiedza o <span>społeczeństwie</span></span><span class="bs">WOS</span>`;
   $("#brand").insertAdjacentHTML("afterbegin", `<span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10"/><path d="M2 10 12 3l10 7z"/></svg></span>`);
 }
-window.addEventListener("hashchange", ()=>show(location.hash.slice(1)));
+function route(h){ h=decodeURIComponent(h||""); const [v,a,b]=h.split("/"); if(v==="tematy" && a && DZIALY.some(d=>d.id===a)){ DEEP.tmDz=a; if(b && !isNaN(+b)) DEEP.tmTi=Math.max(0,+b-1); } show(v||"start"); }
+const setHash = h => { try{ history.replaceState(null,"","#"+h); }catch(e){} };
+window.addEventListener("hashchange", ()=>route(location.hash.slice(1)));
 
 const R = {};
 
@@ -3276,7 +3280,7 @@ R.tematy = m => {
   const wrap = document.createElement("div"); wrap.className="wrap tm"; m.appendChild(wrap);
   const top = () => window.scrollTo(0,0);
   function home(){
-    CTX={v:"tematy", label:"Tematy"};
+    CTX={v:"tematy", label:"Tematy"}; setHash("tematy");
     wrap.innerHTML = `<div class="vhead"><div class="eyebrow">Moduł · Tematy</div><h1>Tematy maturalne</h1><p>Dziesięć działów zgodnych z wymaganiami egzaminacyjnymi — od człowieka w społeczeństwie po stosunki międzynarodowe. Wybierz dział, a potem temat.</p></div>
       <div class="tm-grid">${DZIALY.map(d=>`<button class="tm-dz" data-d="${d.id}" style="--c:${dzCol(d)}">${picDz(d,"m")}<span class="tm-ey">Dział ${esc(d.number)}</span><h2>${esc(d.name)}</h2><p>${esc(d.blurb)}</p><span class="tm-pills">${d.id==="systemy-panstw"?`<span>Państwa <b>${PANSTWA.length}</b></span>`:`<span>Tematy <b>${d.topics.length}</b></span>`}${(d.concepts||[]).length?`<span>Pojęcia <b>${d.concepts.length}</b></span>`:""}${(d.cases||[]).length?`<span>Sytuacje z życia <b>${d.cases.length}</b></span>`:""}</span></button>`).join("")}</div>
       ${tasksHTML("all",["quiz","kazusy","fiszki","tf"],"Zadania ze wszystkich działów")}`;
@@ -3285,7 +3289,7 @@ R.tematy = m => {
     decorate(m,"tematy");
   }
   function dzial(id, tabK){
-    const d=DZIALY.find(x=>x.id===id); const c=dzCol(d); CTX={v:"tematy", label:"dział „"+d.name+"”", restore:{tmDz:id}};
+    const d=DZIALY.find(x=>x.id===id); const c=dzCol(d); CTX={v:"tematy", label:"dział „"+d.name+"”", restore:{tmDz:id}}; setHash("tematy/"+id);
     const DB=buildBank(d,null), dpool=dzPool(d), SPEC={zad:DB.mcq.length, fis:dpool.length, gry:dpool.length};
     const dzKeys=[...new Set(Object.values(TOPIC_LINKS[d.id]||{}).flat().filter(l=>l.v==="mapy").map(l=>l.deep.mapa))], dzGos=dzKeys.map(k=>MAP_GO[k]||[k,""]);
     const avail = DTABS.filter(([k])=>k in SPEC ? SPEC[k]>=3 : (d[k]||[]).length);
@@ -3327,7 +3331,7 @@ R.tematy = m => {
     bindTasks(wrap);
   }
   function topic(id, i){
-    const d=DZIALY.find(x=>x.id===id), c=dzCol(d), t=d.topics[i]; CTX={v:"tematy", label:"temat „"+t.title+"”", restore:{tmDz:id, tmTi:i}};
+    const d=DZIALY.find(x=>x.id===id), c=dzCol(d), t=d.topics[i]; CTX={v:"tematy", label:"temat „"+t.title+"”", restore:{tmDz:id, tmTi:i}}; setHash("tematy/"+id+"/"+(i+1));
     { const rd=store.get("czytane",{}); (rd[id]=rd[id]||[]); if(!rd[id].includes(i)) rd[id].push(i); store.set("czytane",rd); store.set("ostatni",{d:id,i}); }
     const paras=String(t.text||"").split(/\n\s*\n/).filter(p=>p.trim());
     const lead=paras[0]||"", rest=paras.slice(1);
@@ -3336,7 +3340,7 @@ R.tematy = m => {
     const cs=topicConcepts(d,t), links=allL.filter(l=>!l.big&&l.v!=="mapy"&&!(l.v==="ideologie"&&!l.deep.ideoSel)), nums=topicNumbers(d,t), inst=topicInst(d,t);
     const prev=d.topics[i-1], next=d.topics[i+1];
     const TB=buildBank(d,i), tq=TB.mcq.length+TB.gap.length+TB.tf.length, tcases=topicCases(d,t), fpool=topicPool(d,cs), gpool=topicPool(d,cs,18);
-    wrap.innerHTML = `<button class="tm-back">← ${esc(d.name)}</button>
+    wrap.innerHTML = `<button class="tm-back">← ${esc(d.name)}</button><button class="tm-share" type="button">🔗 Kopiuj link do tematu</button>
       <div class="tm-hero tm-hero-pic" style="--c:${c}">${picT(d,t,"l")}<span class="tm-ey">Dział ${esc(d.number)} · ${esc(d.name)} · temat ${String(i+1).padStart(2,"0")}</span><h1>${esc(t.title)}</h1><div class="lead">${rich(lead)}</div></div>
       <div class="subnav tm-tt" role="tablist" style="--mod:${c}"><button data-t="om" aria-selected="true"><span>📖</span>Omówienie</button>${tq?`<button data-t="za" aria-selected="false"><span>🎯</span>Zadania</button>`:""}${tcases.length?`<button data-t="ka" aria-selected="false"><span>⚖️</span>Sytuacje z życia</button>`:""}${fpool.length>=3?`<button data-t="fi" aria-selected="false"><span>🃏</span>Fiszki</button><button data-t="gr" aria-selected="false"><span>🧩</span>Gry</button>`:""}</div>
       <div class="tm-pane" data-p="om"><div class="tm-layout" style="--c:${c}">
@@ -3361,6 +3365,9 @@ R.tematy = m => {
       <div class="tm-pane" data-p="x" hidden style="--mod:${c}"></div>
       ${tasksHTML(d.id,["quiz",...(FOOT_MODES[d.id]||[]),"kazusy","fiszki"],"Zadania z całego działu")}`;
     wrap.querySelector(".tm-back").addEventListener("click",()=>{ dzial(d.id); top(); });
+    { const sb=wrap.querySelector(".tm-share"); sb.addEventListener("click",()=>{ const u=location.href; const ok=()=>{ sb.textContent="✓ Skopiowano link"; setTimeout(()=>sb.textContent="🔗 Kopiuj link do tematu",2000); };
+      if(navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) navigator.share({title:t.title,url:u}).catch(()=>{});
+      else if(navigator.clipboard) navigator.clipboard.writeText(u).then(ok,()=>prompt("Skopiuj link:",u)); else prompt("Skopiuj link:",u); }); }
     const om=wrap.querySelector('[data-p="om"]'), px=wrap.querySelector('[data-p="x"]'), tt=wrap.querySelector(".tm-tt");
     const selT=k=>{ tt.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===k)); om.hidden=k!=="om"; px.hidden=k==="om"; px.innerHTML=""; const back=()=>selT(k);
       if(k==="za"){
@@ -4579,7 +4586,7 @@ EXTRA_RENDER.dzis = (box, panel) => {
   draw();
 };
 
-show(location.hash.slice(1) || "start");
+route(location.hash.slice(1) || "start");
 })();
 </script>
 </body>

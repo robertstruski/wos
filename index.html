@@ -432,6 +432,9 @@ span.lk{text-decoration:none;cursor:default}
 .st-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .st-cta .btn{border-radius:999px;padding:12px 22px;font-size:16px;font-weight:700;border:1px solid transparent;transition:transform .15s,background .15s}
 .st-cta .btn:hover{transform:translateY(-1px)}
+.st-b1.st-b3{background:#f3c99a}
+.st-b1.st-b3:hover{background:#f7d7b3}
+.st-cta{flex-wrap:wrap}
 .st-b1{background:#e0883f;color:#1d0f04}
 .st-b1:hover{background:#ec9a55;border-color:transparent}
 .st-b2{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.28)!important}
@@ -1401,6 +1404,77 @@ th{color:var(--mod)}
 .ro-cs>div{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--panel)}
 .ro-cs span{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--c)}.ro-cs b{font-size:14.5px;font-weight:600}
 .ro-cs .hl{background:color-mix(in srgb,var(--c) 12%,var(--panel));border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+@media (hover:hover) and (pointer:fine){
+.fx{position:relative;margin-top:4px}
+.fx-stage{display:flex;margin:18px 0 12px}
+.fx-stage span{background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));color:#fff;font:700 12.5px var(--f-mono,monospace);letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:999px;box-shadow:0 6px 14px -10px var(--c)}
+.fx-st{display:grid;grid-template-columns:48px 1fr;gap:10px;position:relative;padding-bottom:14px}
+.fx-st::before{content:"";position:absolute;left:23px;top:50px;bottom:0;width:3px;border-radius:2px;background:linear-gradient(var(--a),color-mix(in srgb,var(--a) 15%,transparent))}
+.fx-rail{position:relative}
+.fx-ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--a) 16%,var(--panel));border:2px solid color-mix(in srgb,var(--a) 50%,transparent);box-shadow:0 6px 14px -10px var(--a)}
+.fx-n{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--a);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--bg,var(--panel))}
+.fx-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:13px 15px 14px;box-shadow:0 10px 24px -20px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.fx-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--a)}
+.fx-who{display:inline-block;font-size:13px;font-weight:700;color:color-mix(in srgb,var(--a) 80%,var(--ink));background:color-mix(in srgb,var(--a) 11%,transparent);border-radius:7px;padding:3px 8px;margin-bottom:6px}
+.fx-card h3{font:700 19px/1.25 Lora,serif;margin:0 0 8px}
+.fx-cond{font-size:13px;font-weight:600;color:var(--muted);background:var(--panel2);border:1px dashed var(--line);border-radius:9px;padding:5px 9px;margin-bottom:8px}
+.fx-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.fx-chips span{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px;font-size:13.5px;font-weight:650;line-height:1.25}
+.fx-chips i{font-style:normal}
+.fx-wk{background:var(--w);color:#fff}
+.fx-t{background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+.fx-card p{margin:0;color:var(--ink);font-size:15px;line-height:1.5}
+.fx-br{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:7px;margin-top:10px}
+.fx-br>div{display:flex;gap:9px;align-items:flex-start;border-radius:12px;padding:9px 11px;border:1.5px solid}
+.fx-br .o{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.fx-br b{display:block;font-size:14.5px;line-height:1.3}.fx-br span:not(.o){display:block;font-size:13.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+.fx-br .g{background:color-mix(in srgb,#1f9d6b 9%,var(--panel));border-color:color-mix(in srgb,#1f9d6b 32%,transparent)}.fx-br .g .o{background:#1f9d6b}
+.fx-br .n{background:color-mix(in srgb,#c9363f 8%,var(--panel));border-color:color-mix(in srgb,#c9363f 30%,transparent)}.fx-br .n .o{background:#c9363f}
+.fx-br .y{background:color-mix(in srgb,#d69512 10%,var(--panel));border-color:color-mix(in srgb,#d69512 34%,transparent)}.fx-br .y .o{background:#d69512}
+.fx-br .b{background:color-mix(in srgb,#2c6f93 9%,var(--panel));border-color:color-mix(in srgb,#2c6f93 30%,transparent)}.fx-br .b .o{background:#2c6f93}
+.fx-br .k{background:var(--panel2);border-color:var(--line)}.fx-br .k .o{background:#7b8783}
+.fx-br.two{grid-template-columns:1fr 1fr}
+@media(max-width:420px){.fx-br.two{grid-template-columns:1fr}}
+.fx-end{display:flex;align-items:center;gap:10px;margin:4px 0 0 58px;padding:12px 16px;border-radius:16px;background:linear-gradient(120deg,#1f9d6b,#16774f);color:#fff;font-weight:700;font-size:16px;box-shadow:0 10px 22px -14px #16774f}
+.fx-end span{font-size:22px}
+.fx-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.fx-tool{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--panel);box-shadow:0 10px 24px -20px rgba(0,0,0,.5)}
+.fx-th{display:flex;gap:11px;align-items:center;padding:13px 15px;background:linear-gradient(130deg,var(--c),color-mix(in srgb,var(--c) 62%,#000));color:#fff}
+.fx-tn{flex:none;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-weight:800}
+.fx-th h3{margin:0;font:700 18px/1.2 Lora,serif;color:#fff}.fx-th span{font-size:13px;opacity:.9}
+.fx-tb{padding:6px 12px 12px}
+.fx-tr{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-bottom:1px dashed var(--line);font-size:15px;line-height:1.45}
+.fx-tr:last-child{border-bottom:0}
+.fx-tr .pi{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--panel2);font-size:16px}
+.fx-tr small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fx-tr.v .pi{background:var(--w);}
+.fx-tr.v small{color:var(--w)}
+.fx-extra{margin-top:16px;border-radius:18px;padding:14px 15px;background:color-mix(in srgb,var(--c) 7%,var(--panel));border:1px solid color-mix(in srgb,var(--c) 25%,var(--line))}
+.fx-extra h3{margin:0 0 10px;font:700 18px Lora,serif}
+.fx-exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.fx-exg>div{background:var(--panel);border-radius:12px;padding:9px 12px;border-left:4px solid var(--c);font-size:14.5px;line-height:1.45}
+.fx-exg b{display:block;color:color-mix(in srgb,var(--c) 80%,var(--ink));font-size:13px;letter-spacing:.03em;text-transform:uppercase;margin-bottom:2px}
+.fx-facts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.fx-facts>div{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:14.5px;line-height:1.45}
+.fx-facts .ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--panel);font-size:15px}
+.fx-facts small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fx-facts .wk{border-color:color-mix(in srgb,var(--w) 40%,var(--line));background:color-mix(in srgb,var(--w) 8%,var(--panel))}
+.fx-facts .wk .ic{background:var(--w)}.fx-facts .wk small{color:var(--w)}.fx-facts .wk b{color:color-mix(in srgb,var(--w) 80%,var(--ink))}
+.fx-bl{margin-top:12px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fx-bl+.fx-br{margin-top:6px}
+.fx-card p{margin:0 0 2px}
+.fx-facts{flex-direction:row;flex-wrap:wrap}
+.fx-facts>div{flex:1 1 240px}
+.fx-facts>div.wk{flex:3 1 320px}
+.fx-tool{display:flex;flex-direction:column}
+.fx-tb{flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.fx-br{display:flex;flex-wrap:wrap}
+.fx-br>div{flex:1 1 200px}
+.fx-exg{display:flex;flex-wrap:wrap}.fx-exg>div{flex:1 1 220px}
+.pr-tabs{flex-wrap:wrap;overflow:visible;padding-bottom:4px}
+.pr-modes{flex-wrap:wrap;overflow:visible}
+.pr-modes button{flex:1 1 auto}
+}
 .pr-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 10px;margin:0 0 14px}
 .pr-tabs::-webkit-scrollbar{display:none}
 .pr-tabs button{--ct:color-mix(in srgb,var(--c) 72%,var(--ink));flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:9px 14px 9px 9px;cursor:pointer;font-weight:600;font-size:15px;color:var(--muted);transition:transform .15s,box-shadow .15s}
@@ -1602,7 +1676,7 @@ th{color:var(--mod)}
 .t3 li{counter-increment:t3;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:16.5px;line-height:1.4;font-weight:500}
 .t3 li::before{content:counter(t3);width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:700 15px var(--f-display)}
 .t3 li p{margin:0}
-.bl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+section.bl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
 .bl-t{font:700 20px/1.15 var(--f-display);margin:0 0 10px}
 .bl-kaf{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
 .bl-kaf>div,.bl-kar>div{background:var(--panel2);border-radius:12px;padding:10px 12px;min-width:0}
@@ -3493,9 +3567,8 @@ R.start = m => {
       <div class="st-copy"><div class="eyebrow">Wiedza o społeczeństwie · liceum · matura</div>
         <h1>Państwo, prawo, polityka <em>i świat</em></h1>
         <p>Wszystko do lekcji i matury z WOS-u w jednym miejscu: tematy z wyjaśnieniami, ustroje, ideologie, mapy i ćwiczenia, które za każdym razem losują się od nowa.</p>
-        <div class="st-cta"><button class="btn st-b1" data-go="tematy">Zacznij od tematów</button><button class="btn st-b2" data-go="zadania">Sprawdź się w zadaniach</button></div>
+        <div class="st-cta"><button class="btn st-b1" data-go="tematy">📚 Zacznij od tematów</button><button class="btn st-b1 st-b3" data-go="procedury">🏛️ Procedury ustrojowe</button><button class="btn st-b2" data-go="zadania">Sprawdź się w zadaniach</button></div>
       </div>${art}</div>
-      <div class="st-stats"><div><b>${nT}</b><span>tematów</span></div><div><b>${POJ.length}</b><span>pojęć</span></div><div><b>${nMap}</b><span>map</span></div><div><b>${MODES.length}</b><span>trybów ćwiczeń</span></div></div>
     </section>
     <div class="wrap st-wrap">
       ${(()=>{ const L=store.get("ostatni",null), Ld=L&&DZIALY.find(x=>x.id===L.d), Lt=Ld&&Ld.topics[L.i]; return Lt?`<button class="st-cont" data-ld="${Ld.id}" data-li="${L.i}"><span class="st-cont-i" aria-hidden="true">▶</span><span><small>Kontynuuj naukę</small><b>${esc(Lt.title)}</b><em>Dział ${esc(Ld.number)} · ${esc(Ld.name)}</em></span><span class="st-arr" aria-hidden="true">→</span></button>`:""; })()}
@@ -3557,8 +3630,8 @@ const PROC_WK = [
   { id:"zw", n:"Zwykła", f:[["za","ZA"],[">"],["pr","PRZECIW"]], ws:"Głosy wstrzymujące się nie mają znaczenia.", t:"Więcej głosów „za” niż „przeciw”.", ex:["uchwalenie ustawy (także budżetowej)","wotum zaufania w trzecim kroku tworzenia rządu","absolutorium dla rządu"] },
   { id:"bz", n:"Bezwzględna", f:[["za","ZA"],[">"],["pr","PRZECIW"],["+"],["ws","WSTRZ."]], ws:"Głosy wstrzymujące się działają jak głosy „przeciw”.", t:"Więcej głosów „za” niż łącznie „przeciw” i wstrzymujących się — czyli ponad połowa głosujących.", ex:["odrzucenie poprawek lub sprzeciwu Senatu","wotum zaufania w pierwszym kroku i wybór rządu w drugim kroku","wotum zaufania na wniosek premiera","zarządzenie referendum ogólnokrajowego przez Sejm"] },
   { id:"us", n:"Ustawowej liczby posłów", f:[["za","ZA"],["≥"],["nb","231"]], ws:"Liczy się cały skład Sejmu (460), a nie obecni — nieobecny poseł działa jak głos „przeciw”.", t:"Co najmniej 231 posłów „za”, niezależnie od tego, ilu jest na sali.", ex:["konstruktywne wotum nieufności wobec rządu","wotum nieufności wobec ministra"] },
-  { id:"35", n:"Kwalifikowana 3/5", f:[["za","ZA"],["≥"],["nb","3/5 głosujących"]], ws:"Głosy wstrzymujące się liczą się do głosujących.", t:"Co najmniej 3/5 głosujących posłów „za”. Gdy Konstytucja mówi o 3/5 ustawowej liczby, liczy się od pełnego składu.", ex:["odrzucenie weta Prezydenta","pociągnięcie premiera lub ministra do odpowiedzialności przed Trybunałem Stanu — tu 3/5 ustawowej liczby posłów, czyli co najmniej 276 (wniosek: Prezydent lub 115 posłów)"] },
-  { id:"23", n:"Kwalifikowana 2/3", f:[["za","ZA"],["≥"],["nb","2/3 głosujących"]], ws:"Głosy wstrzymujące się liczą się do głosujących.", t:"Co najmniej 2/3 głosujących posłów „za”. Gdy Konstytucja mówi o 2/3 ustawowej liczby, liczy się od pełnego składu.", ex:["uchwalenie zmiany Konstytucji przez Sejm","zgoda na ratyfikację umowy przekazującej organizacji międzynarodowej niektóre kompetencje państwa (2/3 w Sejmie i w Senacie)","Zgromadzenie Narodowe: postawienie Prezydenta w stan oskarżenia przed Trybunałem Stanu (wniosek: 140 członków ZN) — 2/3 ustawowej liczby członków, czyli co najmniej 374 z 560","Zgromadzenie Narodowe: uznanie trwałej niezdolności Prezydenta do sprawowania urzędu ze względu na stan zdrowia (wniosek: Marszałek Sejmu) — 2/3 ustawowej liczby członków, czyli co najmniej 374"] }
+  { id:"35", n:"Kwalifikowana 3/5", f:[["za","ZA"],["≥"],["nb","3/5 głosujących"]], ws:"Próg liczy się od wszystkich, którzy głosowali — także od wstrzymujących się.", t:"Co najmniej 3/5 głosujących posłów „za”. Gdy Konstytucja mówi o 3/5 ustawowej liczby, liczy się od pełnego składu.", ex:["odrzucenie weta Prezydenta","pociągnięcie premiera lub ministra do odpowiedzialności przed Trybunałem Stanu — tu 3/5 ustawowej liczby posłów, czyli co najmniej 276 (wniosek: Prezydent lub 115 posłów)"] },
+  { id:"23", n:"Kwalifikowana 2/3", f:[["za","ZA"],["≥"],["nb","2/3 głosujących"]], ws:"Próg liczy się od wszystkich, którzy głosowali — także od wstrzymujących się.", t:"Co najmniej 2/3 głosujących posłów „za”. Gdy Konstytucja mówi o 2/3 ustawowej liczby, liczy się od pełnego składu.", ex:["uchwalenie zmiany Konstytucji przez Sejm","zgoda na ratyfikację umowy przekazującej organizacji międzynarodowej niektóre kompetencje państwa (2/3 w Sejmie i w Senacie)","Zgromadzenie Narodowe: postawienie Prezydenta w stan oskarżenia przed Trybunałem Stanu (wniosek: 140 członków ZN) — 2/3 ustawowej liczby członków, czyli co najmniej 374 z 560","Zgromadzenie Narodowe: uznanie trwałej niezdolności Prezydenta do sprawowania urzędu ze względu na stan zdrowia (wniosek: Marszałek Sejmu) — 2/3 ustawowej liczby członków, czyli co najmniej 374"] }
 ];
 const PROC_WK_UWAGI = [
   "Kworum: przy większości zwykłej, bezwzględnej, 3/5 i 2/3 na sali musi być co najmniej połowa ustawowej liczby posłów, czyli 230. Bez kworum głosowanie jest nieważne.",
@@ -3648,10 +3721,9 @@ const PROC = [
   keys:[["1/5","posłów (92) — projekt"],["2/3","Sejm"],["60 dni","Senat"]],
   steps:[
     { t:"Projekt zmiany Konstytucji", kto:"co najmniej 1/5 ustawowej liczby posłów (92), Senat, Prezydent", d:"Rada Ministrów i obywatele nie mogą złożyć projektu zmiany Konstytucji." },
-    { t:"Pierwsze czytanie", kto:"Sejm", czas:"nie wcześniej niż 30. dnia od złożenia projektu", d:"Czas na zapoznanie się z projektem i debatę publiczną." },
-    { t:"Uchwalenie w Sejmie", kto:"Sejm", wk:"2/3, kworum 230", d:"Przy zmianie rozdziałów I, II lub XII Sejm głosuje nie wcześniej niż 60. dnia po pierwszym czytaniu." },
-    { t:"Uchwalenie w Senacie", kto:"Senat", wk:"bezwzględna, kworum 50 senatorów", czas:"najpóźniej 60 dni", d:"Senat uchwala zmianę w tym samym brzmieniu co Sejm — bez poprawek." },
-    { t:"Referendum zatwierdzające", cond:"tylko przy zmianie rozdziałów I, II lub XII i tylko na żądanie", kto:"żądają: 1/5 posłów, Senat lub Prezydent", czas:"żądanie w ciągu 45 dni od uchwały Senatu", d:"Zmiana jest przyjęta, jeśli poparła ją większość głosujących — frekwencja nie ma znaczenia." },
+    { t:"Uchwalenie w Sejmie", kto:"Sejm", wk:"2/3, kworum 230", d:"Sejm głosuje nad projektem zmiany Konstytucji — potrzeba dużo większego poparcia niż przy zwykłej ustawie." },
+    { t:"Uchwalenie w Senacie", kto:"Senat", wk:"bezwzględna, kworum 50 senatorów", czas:"Senat ma najwyżej 60 dni na uchwalenie zmiany", d:"Senat uchwala zmianę w tym samym brzmieniu co Sejm — bez poprawek." },
+    { t:"Referendum zatwierdzające", cond:"tylko przy zmianie rozdziałów I, II lub XII i tylko na żądanie", kto:"żądają: 1/5 posłów, Senat lub Prezydent", czas:"żądanie referendum można zgłosić w ciągu 45 dni od uchwalenia zmiany przez Senat", d:"Zmiana jest przyjęta, jeśli poparła ją większość głosujących — frekwencja nie ma znaczenia." },
     { t:"Podpis Prezydenta", kto:"Prezydent", czas:"21 dni", d:"Prezydent podpisuje ustawę o zmianie Konstytucji i zarządza jej ogłoszenie w Dzienniku Ustaw." }
   ],
   end:"Konstytucja zmieniona",
@@ -3663,7 +3735,7 @@ const PROC = [
     ["Jaką większością Senat uchwala zmianę Konstytucji?","bezwzględną, w obecności co najmniej połowy senatorów",["2/3 głosów","zwykłą","3/5 głosów"],"Uwaga: w Senacie nie trzeba 2/3.","k"],
     ["Senat uchwalił zmianę rozdziału o prawach i wolnościach. Co jeszcze może się wydarzyć?","1/5 posłów, Senat lub Prezydent mogą zażądać referendum zatwierdzającego.",["Zmianę musi zatwierdzić Trybunał Konstytucyjny.","Zmianę rozpatruje Zgromadzenie Narodowe.","Referendum odbywa się automatycznie."],"Żądanie można zgłosić w ciągu 45 dni od uchwały Senatu.","j"],
     ["Kiedy w referendum zatwierdzającym zmiana zostaje przyjęta?","Gdy poprze ją większość głosujących — frekwencja nie ma znaczenia.",["Gdy weźmie w nim udział ponad połowa uprawnionych.","Gdy poprze ją 2/3 głosujących.","Gdy frekwencja przekroczy 30%."],"Inaczej niż w zwykłym referendum ogólnokrajowym, tu nie ma progu frekwencji.","j"],
-    ["Najwcześniej kiedy może się odbyć pierwsze czytanie projektu zmiany Konstytucji?","30. dnia od złożenia projektu",["7. dnia","14. dnia","60. dnia"],"60 dni to odstęp między pierwszym czytaniem a głosowaniem przy rozdziałach I, II i XII.","k"],
+    
     ["Senat chce poprawić tekst zmiany Konstytucji. Czy może?","Nie — uchwala ją w tym samym brzmieniu co Sejm.",["Tak, a Sejm odrzuca poprawki bezwzględną większością.","Tak, ale tylko za zgodą Prezydenta.","Tak, jeśli zmiana dotyczy rozdziału I."],"Obie izby muszą przyjąć identyczny tekst.","j"],
     ["Trwa stan wyjątkowy. Czy Sejm może zmienić Konstytucję?","Nie — w czasie stanu nadzwyczajnego nie wolno jej zmieniać.",["Tak, jeśli zgodzi się Prezydent.","Tak, ale tylko większością 3/4.","Tak, ale bez udziału Senatu."],"Zakaz chroni ustrój przed zmianami w czasie kryzysu.","j"]
   ]
@@ -3698,9 +3770,9 @@ const PROC = [
   lead:"Sejm kontroluje rząd. Może go odwołać tylko wtedy, gdy jednocześnie wybierze nowego premiera.",
   keys:[["46","posłów — wniosek wobec rządu"],["69","posłów — wniosek wobec ministra"],["231","głosów potrzeba"]],
   tools:[
-    { t:"Konstruktywne wotum nieufności", s:"odwołanie całego rządu", st:[["Wniosek","co najmniej 46 posłów; musi wskazać kandydata na premiera"],["Głosowanie","nie wcześniej niż 7 dni od złożenia wniosku; większość ustawowej liczby posłów (231)"],["Skutek","Prezydent przyjmuje dymisję rządu i powołuje wybranego premiera, a na jego wniosek — ministrów"]] },
-    { t:"Wotum nieufności wobec ministra", s:"odwołanie jednego ministra", st:[["Wniosek","co najmniej 69 posłów"],["Głosowanie","nie wcześniej niż 7 dni od złożenia wniosku; większość ustawowej liczby posłów (231)"],["Skutek","Prezydent odwołuje ministra"]] },
-    { t:"Wotum zaufania na wniosek premiera", s:"sprawdzenie poparcia", st:[["Wniosek","premier sam prosi Sejm o wotum zaufania"],["Głosowanie","większość bezwzględna, kworum 230"],["Skutek","brak wotum zaufania → dymisja rządu i tworzenie nowego w trzech krokach"]] }
+    { t:"Konstruktywne wotum nieufności", s:"odwołanie całego rządu", st:[["Wniosek","co najmniej 46 posłów; musi wskazać kandydata na premiera"],["Głosowanie","odbywa się nie wcześniej niż 7 dni po złożeniu wniosku; potrzeba większości ustawowej liczby posłów — co najmniej 231 z 460 posłów musi być „za”, więc nieobecni działają jak głosy „przeciw”"],["Skutek","Prezydent przyjmuje dymisję rządu i powołuje wybranego premiera, a na jego wniosek — ministrów"]] },
+    { t:"Wotum nieufności wobec ministra", s:"odwołanie jednego ministra", st:[["Wniosek","co najmniej 69 posłów"],["Głosowanie","odbywa się nie wcześniej niż 7 dni po złożeniu wniosku; potrzeba większości ustawowej liczby posłów — co najmniej 231 z 460 posłów musi być „za”, więc nieobecni działają jak głosy „przeciw”"],["Skutek","Prezydent odwołuje ministra"]] },
+    { t:"Wotum zaufania na wniosek premiera", s:"sprawdzenie poparcia", st:[["Wniosek","premier sam prosi Sejm o wotum zaufania"],["Głosowanie","potrzeba większości bezwzględnej — głosów „za” musi być więcej niż „przeciw” i wstrzymujących się razem; na sali musi być co najmniej 230 posłów"],["Skutek","brak wotum zaufania → dymisja rządu i tworzenie nowego w trzech krokach"]] }
   ],
   steps:[
     { t:"Wniosek 46 posłów ze wskazaniem nowego premiera", kto:"co najmniej 46 posłów" },
@@ -4581,28 +4653,56 @@ const prModes = (ms,cur) => `<div class="pr-modes" role="tablist">${ms.map(([k,l
 const prHero = (ico,n,lead,keys) => `<div class="pr-hero"><div class="pr-badge" aria-hidden="true">${ico}</div><div class="pr-ht"><h2>${esc(n)}</h2><p>${esc(lead)}</p></div><div class="pr-keys">${keys.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div></div>`;
 const prTraps = a => `<div class="pr-traps"><div class="pr-trh">⚠️ Uwaga na maturze</div><ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
 
+
+const FX_ACT={sejm:["🏛️","Sejm","#0f7f8c"],senat:["🏰","Senat","#2c6f93"],prez:["🎖️","Prezydent","#b4232f"],rm:["👔","Rada Ministrów","#5b4a8a"],tk:["⚖️","Trybunał","#5a6570"],sn:["⚖️","Sąd Najwyższy","#5a6570"],obyw:["🙋","Obywatele","#2f7d5b"],zn:["🏛️","Zgromadzenie Narodowe","#8a6d1f"],gen:["📌","","#6b7a75"]};
+function fxActor(t){
+  t=(t||"").toLowerCase();
+  const K=[["sejm","sejm"],["posł","sejm"],["komisj","sejm"],["marszał","sejm"],["senat","senat"],["prezydent","prez"],["rada ministrów","rm"],["premier","rm"],["rząd","rm"],["trybunał","tk"],["sąd najwyższy","sn"],["obywatel","obyw"],["wyborc","obyw"],["komitet","obyw"],["zgromadzen","zn"]];
+  let best=null,pos=1e9; K.forEach(([k,a])=>{const i=t.indexOf(k); if(i>=0&&i<pos){pos=i;best=a;}}); return best||"gen";
+}
+function fxWk(w){ const l=w.toLowerCase(); return l.includes("2/3")?"#b4232f":l.includes("3/5")?"#5b4a8a":(l.includes("ustawow")||l.includes("231"))?"#2c6f93":l.includes("bezwzgl")?"#0f7f8c":"#2f7d5b"; }
+function fxTone(a){ const l=a.toLowerCase();
+  if(/^(nie |brak|odrzuca|odmawia|sejm nikogo|nikt|niezgodn)/.test(l)||l.includes("nie odrzuci")) return ["n","✗"];
+  if(/wprowadza|poprawk/.test(l)) return ["y","✎"];
+  if(/trybuna|kieruje/.test(l)) return ["b","⚖"];
+  if(/milczy|nie zajmie|upływ/.test(l)) return ["k","…"];
+  return ["g","✓"]; }
+function fxWkText(w){
+  const M={
+   "zwykła":["Większość zwykła","więcej posłów musi głosować „za” niż „przeciw”; wstrzymujący się nie mają znaczenia."],
+   "zwykła, kworum 230":["Większość zwykła","więcej posłów musi głosować „za” niż „przeciw”; na sali musi być co najmniej połowa posłów, czyli 230."],
+   "bezwzględna, kworum 230":["Większość bezwzględna","głosów „za” musi być więcej niż „przeciw” i wstrzymujących się razem; na sali musi być co najmniej 230 posłów."],
+   "do uchylenia — bezwzględna, kworum 230":["Większość bezwzględna","Sejm może uchylić tę decyzję, jeśli głosów „za” jest więcej niż „przeciw” i wstrzymujących się razem; na sali musi być co najmniej 230 posłów."],
+   "bezwzględna, kworum 50 senatorów":["Większość bezwzględna w Senacie","głosów „za” musi być więcej niż „przeciw” i wstrzymujących się razem; na sali musi być co najmniej połowa senatorów, czyli 50."],
+   "bezwzględna, w obecności co najmniej połowy składu izby":["Większość bezwzględna","głosów „za” musi być więcej niż „przeciw” i wstrzymujących się razem; na sali musi być co najmniej połowa posłów (albo senatorów)."],
+   "2/3, kworum 230":["Większość 2/3","co najmniej dwie trzecie głosujących posłów musi być „za” (np. przy 460 głosujących — 307); na sali musi być co najmniej 230 posłów."],
+   "3/5 ustawowej liczby posłów (276)":["Większość 3/5 ustawowej liczby posłów","co najmniej 276 z 460 posłów musi być „za” — liczy się cały skład Sejmu, a nie tylko obecni."],
+   "ustawowej liczby posłów (231)":["Większość ustawowej liczby posłów","co najmniej 231 z 460 posłów musi być „za” — nieobecni działają tak jak głosy „przeciw”."],
+   "rozstrzyga ponad połowa ważnych głosów":["Ponad połowa ważnych głosów","wygrywa odpowiedź, na którą zagłosowała ponad połowa osób, które oddały ważny głos."]};
+  const m=M[w]; return m?`<b>${m[0]}</b> — ${esc(m[1])}`:esc(w);
+}
 function prFlow(p){
-  let h=`<div class="pr-flow">`;
+  let h=`<div class="fx">`;
   p.steps.forEach((s,i)=>{
-    if(s.stage) h+=`<div class="pr-stage"><span>${esc(s.stage)}</span></div>`;
-    h+=`<div class="pr-st"><div class="pr-num">${i+1}</div><div class="pr-card">
-      ${s.cond?`<div class="pr-cond">↳ ${esc(s.cond)}</div>`:""}
+    if(s.stage) h+=`<div class="fx-stage"><span>${esc(s.stage)}</span></div>`;
+    const ak=fxActor(s.kto||s.t), A=FX_ACT[ak];
+    h+=`<div class="fx-st" style="--a:${A[2]}"><div class="fx-rail"><div class="fx-ic" aria-hidden="true">${A[0]}</div><span class="fx-n">${i+1}</span></div><div class="fx-card">
+      ${s.cond?`<div class="fx-cond">↳ ${esc(s.cond)}</div>`:""}
       <h3>${esc(s.t)}</h3>
-      <div class="pr-tags">${prTag("👤","Kto",s.kto)}${prTag("🗳️","Większość",s.wk)}${prTag("⏱️","Termin",s.czas)}</div>
       ${s.d?`<p>${esc(s.d)}</p>`:""}
-      ${s.br?`<div class="pr-br">${s.br.map(([a,b])=>`<div class="pr-bi"><b>${esc(a)}</b><span>→ ${esc(b)}</span></div>`).join("")}</div>`:""}
+      ${(s.kto||s.wk||s.czas)?`<div class="fx-facts">${s.kto?`<div><span class="ic">👤</span><div><small>Kto?</small>${esc(s.kto)}</div></div>`:""}${s.wk?`<div class="wk" style="--w:${fxWk(s.wk)}"><span class="ic">🗳️</span><div><small>Jaka większość?</small>${fxWkText(s.wk)}</div></div>`:""}${s.czas?`<div><span class="ic">⏱️</span><div><small>Termin</small>${/^\d+ dni$/.test(s.czas)&&s.kto&&/^(Sejm|Senat|Prezydent|Rada Ministrów)$/.test(s.kto)?esc(s.kto+" ma "+s.czas+" na decyzję"):esc(s.czas)}</div></div>`:""}</div>`:""}
+      ${s.br?`<div class="fx-bl">Co może się stać?</div><div class="fx-br">${s.br.map(([a,b])=>{const [c,ic]=fxTone(a);return `<div class="${c}"><span class="o">${ic}</span><div><b>${esc(a)}</b><span>→ ${esc(b)}</span></div></div>`}).join("")}</div>`:""}
+      ${s.fail?`<div class="fx-bl">Co dalej?</div><div class="fx-br two"><div class="g"><span class="o">✓</span><div><b>${esc(s.okk||"Tak")}</b></div></div><div class="n"><span class="o">✗</span><div><b>${esc(s.fail)}</b></div></div></div>`:""}
     </div></div>`;
-    if(s.fail) h+=`<div class="pr-fork"><span class="ok">✓ ${esc(s.okk||"")}</span><span class="no">✗ ${esc(s.fail)}</span></div>`;
   });
-  if(p.end) h+=`<div class="pr-end">✓ ${esc(p.end)}</div>`;
+  if(p.end) h+=`<div class="fx-end"><span>🏁</span>${esc(p.end)}</div>`;
   return h+`</div>`;
 }
 function prTools(p){
   const ic={Wniosek:"📝",Głosowanie:"🗳️",Skutek:"➡️",Kiedy:"📅",Kto:"👤","Jak długo":"⏱️","Co wolno":"⚠️"};
-  return `<div class="pr-tools">${p.tools.map(t=>`<div class="pr-tool"><div class="pr-toolh"><h3>${esc(t.t)}</h3><span>${esc(t.s)}</span></div><ol>${t.st.map(([a,b])=>`<li><span class="pi">${ic[a]||"•"}</span><div><small>${esc(a)}</small>${esc(b)}</div></li>`).join("")}</ol></div>`).join("")}</div>`;
+  return `<div class="fx-tools">${p.tools.map((t,i)=>`<div class="fx-tool"><div class="fx-th"><span class="fx-tn">${i+1}</span><div><h3>${esc(t.t)}</h3><span>${esc(t.s)}</span></div></div><div class="fx-tb">${t.st.map(([a,b])=>{const wk=a==="Głosowanie"?` style="--w:${fxWk(b)}"`:"";return `<div class="fx-tr${a==="Głosowanie"?" v":""}"${wk}><span class="pi">${ic[a]||"•"}</span><div><small>${esc(a)}</small>${esc(b)}</div></div>`}).join("")}</div></div>`).join("")}</div>`;
 }
-function prExtra(x){ if(Array.isArray(x)) return x.map(prExtra).join(""); return x?`<div class="pr-extra"><h3>${esc(x.t)}</h3><div class="pr-exg">${x.items.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div></div>`:""; }
-
+function prExtra(x){ if(Array.isArray(x)) return x.map(prExtra).join(""); return x?`<div class="fx-extra"><h3>${esc(x.t)}</h3><div class="fx-exg">${x.items.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div></div>`:""; }
 function prOrder(el, titles, key, head){
   const n=titles.length; let pool, placed, checked;
   function reset(){ do{ pool=shuffle(titles.map((t,i)=>i)); }while(n>2 && pool.every((v,i)=>v===i)); placed=[]; checked=false; draw(); }
